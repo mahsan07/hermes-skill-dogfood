@@ -1,70 +1,49 @@
 # How Dogfood Works
 
-The visuals on this page are static SVGs, so they render directly on GitHub on phones and desktop browsers. Each one is generated from a model specific to this skill.
+Explore a web app like a user and report reproducible bugs with evidence.
 
-## System architecture
+![Detailed systems blueprint for Dogfood](../assets/system-blueprint.png)
 
-![Detailed system map for Dogfood](../assets/system-map.svg)
-
-### Components
-
-- **1. Target web app:** participates in select critical user journeys.
-- **2. User journeys:** participates in exercise the interface as a real user.
-- **3. Browser observations:** participates in capture state before and after failures.
-- **4. Evidence captures:** participates in reduce each issue to reproducible steps.
-- **5. Bug report queue:** participates in grade severity and confidence.
-
-## Actor and data sequence
-
-![Actor and data sequence for Dogfood](../assets/operation-sequence.svg)
+## Stages
 
 ### 1. Select critical user journeys
 
 **Primary surface:** `Target web app`
 
-Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+Record the input, operation, observable output, and any decision that changes scope. Stop here if the output is missing, contradictory, or insufficient for the next stage.
 ### 2. Exercise the interface as a real user
 
 **Primary surface:** `User journeys`
 
-Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+Record the input, operation, observable output, and any decision that changes scope. Stop here if the output is missing, contradictory, or insufficient for the next stage.
 ### 3. Capture state before and after failures
 
 **Primary surface:** `Browser observations`
 
-Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+Record the input, operation, observable output, and any decision that changes scope. Stop here if the output is missing, contradictory, or insufficient for the next stage.
 ### 4. Reduce each issue to reproducible steps
 
 **Primary surface:** `Evidence captures`
 
-Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+Record the input, operation, observable output, and any decision that changes scope. Stop here if the output is missing, contradictory, or insufficient for the next stage.
 ### 5. Grade severity and confidence
 
 **Primary surface:** `Bug report queue`
 
-Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+Record the input, operation, observable output, and any decision that changes scope. Stop here if the output is missing, contradictory, or insufficient for the next stage.
 ### 6. Deliver an evidence-linked report
 
-**Primary surface:** `Target web app`
+**Primary surface:** `Bug report queue`
 
-Record the concrete input, the operation performed, and the evidence produced at this stage. Continue only when the output is sufficient for the next stage; otherwise preserve the blocker and stop.
+Record the input, operation, observable output, and any decision that changes scope. Stop here if the output is missing, contradictory, or insufficient for the next stage.
 
-## Example output shape
+## Failure handling
 
-![Illustrative output for Dogfood](../assets/example-output.svg)
+- **Authorization failure:** do not probe credentials or broaden access; report the missing authority.
+- **Target ambiguity:** stop before mutation and request the minimum identifying information.
+- **Tool or service failure:** retain error evidence, retry only safe transient failures, and cap retries.
+- **Verification failure:** classify the run as incomplete even when the preceding operation returned success.
 
-The example is a visual contract: a real run may look different, but it should expose comparable state, provenance, and verification information. It is not presented as evidence of a live external action.
+## Completion evidence
 
-## Decision and stop conditions
-
-![Decision guide for Dogfood](../assets/decision-guide.svg)
-
-The workflow stops when the target is ambiguous, the relevant surface is unavailable or unauthorized, or the final artifact cannot be checked. A logged-in session or successful tool call is not by itself proof that the requested outcome is complete.
-
-## Verification checklist
-
-- Confirm every component shown in the system map exists in the target environment.
-- Trace the actor sequence using actual tool output or artifact state.
-- Compare the result with the example-output information contract.
-- Re-read or reopen the final artifact instead of trusting an attempt message.
-- Report omitted stages, unsupported capabilities, and remaining human decisions.
+The handoff should contain the original request, inspection state, preview or plan, exact execution result, direct verification, and a final receipt naming limitations and withheld actions.
